@@ -1,0 +1,191 @@
+:root {
+  --w: 1000px;
+  --accent: #c28300;
+  --muted: #777;
+  --card-bg: rgba(255,255,255,0.95);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(#f5e7cc,#f9f1e0);
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+}
+
+.hidden { display: none !important; }
+
+/* ---------------- START SCREEN ---------------- */
+.start-screen {
+  width: var(--w);
+  background: #1f2937;
+  color: #fff;
+  padding: 40px;
+  border-radius: 14px;
+  text-align: center;
+}
+
+.title { font-size: 34px; font-weight: 700; margin-bottom: 4px; }
+.subtitle { font-size: 18px; opacity: .8; }
+
+.sols { display: flex; justify-content: center; gap: 26px; margin: 18px 0; }
+.sol { width: 130px; filter: drop-shadow(0 6px 14px rgba(0,0,0,.35)); }
+
+.btn-start {
+  background: var(--accent);
+  color: #fff;
+  border: 0;
+  padding: 16px 30px;
+  font-size: 20px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.btn-start:hover { opacity: .85; }
+
+/* ---------------- GAME ROOT ---------------- */
+#gameRoot { width: var(--w); }
+
+#hud {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+
+#background {
+  height: 300px;
+  background: url('sprites/bg_default.jpg') center/cover;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+
+/* ---------------- SCENE ---------------- */
+#scene { display: flex; gap: 14px; }
+.panel { width: 170px; text-align: center; }
+
+.portrait {
+  width: 150px;
+  height: 170px;
+  background: #fff;
+  border-radius: 10px;
+  border: 2px solid rgba(0,0,0,.1);
+  background-size: cover;
+  background-position: center;
+  margin: auto;
+}
+
+.portrait-name {
+  margin-top: 8px;
+  font-weight: 700;
+}
+
+/* CENTER PANEL */
+#centerPanel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.dialogue {
+  width: 100%;
+  background: var(--card-bg);
+  border-radius: 10px;
+  padding: 14px;
+  border: 1px solid rgba(0,0,0,.1);
+  text-align: center;
+  min-height: 70px;
+  font-size: 16px;
+}
+
+.card {
+  width: 100%;
+  max-width: 650px;
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 16px;
+  border: 1px solid rgba(0,0,0,.1);
+}
+
+.problem-text {
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+#answerDisplay {
+  font-size: 17px;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+/* KEYBOARD */
+.keyboard {
+  display: grid;
+  grid-template-columns: repeat(3, 90px);
+  gap: 10px;
+  justify-content: center;
+  margin: 10px 0;
+}
+
+.key {
+  width: 90px;
+  height: 60px;
+  background: #fff;
+  border-radius: 8px;
+  border: 1px solid rgba(0,0,0,.15);
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.controls {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+.btn { padding: 12px 18px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+.hint { background: #ef9800; color:#fff; }
+.submit { background: #2e7d32; color:#fff; }
+
+/* ---------------- FINAL SCREEN ---------------- */
+.final-screen {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.86);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 24px;
+  z-index: 9999;
+}
+
+.inti-img {
+  width: 380px;
+  filter: drop-shadow(0 12px 30px rgba(255,170,40,.4));
+}
+
+.scoreBox {
+  background: rgba(255,255,255,.1);
+  padding: 18px;
+  border-radius: 12px;
+  width: 80%;
+}
+
+.problemsBox {
+  background: rgba(255,255,255,.05);
+  padding: 14px;
+  border-radius: 12px;
+  width: 80%;
+  max-height: 40vh;
+  overflow: auto;
+}
+
+.btn-area { margin-top: 20px; }

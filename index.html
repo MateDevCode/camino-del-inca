@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desafío del Dios Sol — Camino a Machu Picchu</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ⭐ PANTALLA DE INICIO ⭐ -->
+<div id="startScreen" class="start-screen screen">
+  <h1 class="title">☀️ Desafío del Dios Sol ☀️</h1>
+  <p class="subtitle">Rumbo a Machu Picchu — atraviesa los guardianes incas</p>
+
+  <div class="sols">
+    <img src="sprites/sol1.png" class="sol" alt="sol1">
+    <img src="sprites/sol2.png" class="sol" alt="sol2">
+  </div>
+
+  <button id="startBtn" class="btn-start">Iniciar Juego</button>
+</div>
+
+<!-- ⭐ JUEGO ⭐ -->
+<div id="gameRoot" class="hidden screen">
+  <header id="hud">
+    <div id="levelTitle">Nivel 1</div>
+    <div id="points">Puntos: 0</div>
+    <div id="timer">Tiempo: 90</div>
+  </header>
+
+  <main id="stage">
+    <div id="background" class="bg-placeholder"></div>
+
+    <section id="scene">
+      <aside class="panel">
+        <div id="bossPortrait" class="portrait"></div>
+        <div id="bossName" class="portrait-name"></div>
+      </aside>
+
+      <div id="centerPanel">
+        <div id="dialogue" class="dialogue">Pulsa Iniciar para comenzar el Camino a Machu Picchu.</div>
+
+        <div id="problemCard" class="card">
+          <div id="problemText" class="problem-text">—</div>
+          <div id="answerDisplay">Respuesta: <span id="answerValue"></span></div>
+
+          <!-- TECLADO NUMÉRICO (CUADRÍCULA) -->
+          <div id="keyboard" class="keyboard"></div>
+
+          <div class="controls">
+            <button id="hintBtn" class="btn hint">Pista -10pts</button>
+            <button id="submitBtn" class="btn submit">Enviar</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="panel">
+        <div id="playerPortrait" class="portrait player" style="background-image:url('sprites/player.png')"></div>
+        <div id="playerName" class="portrait-name">Aprendiz</div>
+      </aside>
+    </section>
+  </main>
+</div>
+
+<!-- ⭐ PANTALLA FINAL ⭐ -->
+<div id="finalScreen" class="final-screen hidden screen">
+  <div class="final-art fade-in-up">
+    <img src="sprites/inti_big.png" class="inti-img" alt="INTI">
+  </div>
+
+  <div class="final-info fade-in">
+    <div class="scoreBox">
+      <h2>🏁 Resumen del Camino</h2>
+      <p id="finalPoints"></p>
+      <p id="finalBonus"></p>
+      <p id="finalUnlockedMsg"></p>
+    </div>
+
+    <div id="finalProblems" class="problemsBox"></div>
+
+    <div class="btn-area">
+      <button id="playAgainBtn" class="btn-start">Jugar otra vez</button>
+    </div>
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
